@@ -22,8 +22,8 @@ RUN npm ci --ignore-scripts
 
 COPY . .
 
-#COPY --from=vendor /var/www/html/vendor ./vendor
-#RUN composer dump-autoload --no-interaction
+COPY --from=vendor /var/www/html/vendor ./vendor
+RUN composer dump-autoload --no-interaction
 
 #RUN php artisan wayfinder:generate --with-form
 RUN npm run build
