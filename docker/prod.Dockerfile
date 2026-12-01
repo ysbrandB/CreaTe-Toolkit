@@ -11,7 +11,7 @@ RUN composer install \
 
 FROM serversideup/php:8.5-fpm-nginx AS assets
 USER root
-cRUN install-php-extensions gd exif calendar sockets
+RUN install-php-extensions gd exif calendar sockets
 
 COPY --from=node:26-slim /usr/local/bin /usr/local/bin
 COPY --from=node:26-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
